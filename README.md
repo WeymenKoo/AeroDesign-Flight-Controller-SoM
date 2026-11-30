@@ -29,7 +29,7 @@ A flight-controller system-on-module for UBC AeroDesign, built around the STM32H
 | Storage | 32 KB FRAM (parameters), microSD (logs), 8 KB EEPROM (board ID) |
 | Power | 5 V from the carrier or USB-C, eFuse with a 1.1 A limit |
 | I/O | 16 PWM, 8 UARTs + USB, 4 I2C, 2 CAN, 5 ADC |
-| Assembly | 151 parts (60 top, 91 bottom), 20 test pads |
+| Assembly | 151 parts (60 top, 91 bottom), 22 test pads |
 
 ## Board views
 
@@ -97,7 +97,7 @@ I/O available through J4 and J5:
 - SBUS input, safety switch and LED, buzzer, arming output, 6 GPIO.
 
 ### Test points
-20 pads (0.8 mm, top side): VBUS, +VCARRIER, +5V_EFUSE, +VMUX, +3V3LDO, +A3V3, 6 × GND, debug UART, SPI1, both IMU interrupts, DBG2 and PAY_IO17. The internal I2C pads (TP16, TP17) were removed from the PCB but are still in the schematic.
+22 pads (0.8 mm, top side): VBUS, +VCARRIER, +5V_EFUSE, +VMUX, +3V3LDO, +A3V3, 6 × GND, debug UART, SPI1, internal I2C, both IMU interrupts, DBG2 and PAY_IO17.
 
 ## Firmware
 
