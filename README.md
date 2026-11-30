@@ -29,7 +29,7 @@ A flight-controller system-on-module for UBC AeroDesign, built around the STM32H
 | Storage | 32 KB FRAM (parameters), microSD (logs), 8 KB EEPROM (board ID) |
 | Power | 5 V from the carrier or USB-C, eFuse with a 1.1 A limit |
 | I/O | 16 PWM, 8 UARTs + USB, 4 I2C, 2 CAN, 5 ADC |
-| Assembly | 150 parts (59 top, 91 bottom), 22 test pads |
+| Assembly | 151 parts (60 top, 91 bottom), 20 test pads |
 
 ## Board views
 
@@ -62,9 +62,9 @@ More renders are in [`renders/`](renders/).
 | IMU 2 | TDK ICM-42688-P | SPI5 |
 | Barometer 1 | Infineon DPS368 | SPI1 |
 | Barometer 2 | TE MS5611 | SPI5 |
-| Magnetometer | ST LIS2MDL (optional) | I2C4, 0x1E |
+| Magnetometer | ST LIS2MDL (optional) | SPI1, CS on PJ2 |
 
-Each SPI bus carries one IMU and one barometer, so a single bus failure leaves a complete IMU and barometer pair.
+Each SPI bus carries one IMU and one barometer, so a single bus failure leaves a complete IMU and barometer pair. The magnetometer also sits on SPI1; R30 (10k) pulls its CS high so it stays deselected until the MCU drives it.
 
 ### Storage
 - Parameters: Infineon FM25V02A, 32 KB FRAM on SPI2.
@@ -91,13 +91,13 @@ Mounting: 4 × M3 holes (3.2 mm, non-plated) on a 48.4 × 33.4 mm pattern.
 I/O available through J4 and J5:
 - 16 PWM outputs on TIM4, TIM1, TIM8 and TIM5. CH1–4 support DShot; bidirectional DShot on CH1 and CH3.
 - 8 UARTs plus USB: telemetry (with RTS/CTS), companion, GPS 1, GPS 2, ELRS/CRSF, ESC telemetry (RX only), payload, debug.
-- 4 I2C buses: internal (magnetometer, EEPROM), GNSS, airspeed/power monitor, payload. Pull-ups are on the module.
+- 4 I2C buses: internal (EEPROM), GNSS, airspeed/power monitor, payload. Pull-ups are on the module.
 - 2 CAN buses with TI TCAN3414 transceivers on the module. Termination is on the carrier.
 - 5 ADC inputs with RC filters on the module. Voltage dividers are on the carrier.
 - SBUS input, safety switch and LED, buzzer, arming output, 6 GPIO.
 
 ### Test points
-22 pads (0.8 mm, top side): VBUS, +VCARRIER, +5V_EFUSE, +VMUX, +3V3LDO, +A3V3, 6 × GND, debug UART, SPI1, internal I2C, both IMU interrupts, DBG2 and PAY_IO17.
+20 pads (0.8 mm, top side): VBUS, +VCARRIER, +5V_EFUSE, +VMUX, +3V3LDO, +A3V3, 6 × GND, debug UART, SPI1, both IMU interrupts, DBG2 and PAY_IO17. The internal I2C pads (TP16, TP17) were removed from the PCB but are still in the schematic.
 
 ## Firmware
 
@@ -111,7 +111,7 @@ ArduPilot board definition files (`hwdef.dat`, `hwdef-bl.dat`) are drafted and p
 
 ## Manufacturing (JLCPCB)
 
-These files were exported on 15 Nov 2026 from the final board and checked against the PCB file. Every pad, track and via in the PCB is in the Gerbers, and the BOM and CPL list the same 150 parts.
+These files were exported on 30 Nov 2026 from the final board and checked against the PCB file. The BOM, the CPL and the PCB list the same 151 parts.
 
 | File | Upload as |
 |---|---|
@@ -151,7 +151,7 @@ renders/                    Product renders
 
 ## Status
 
-Rev A. Design complete. Altium DRC clean (0 violations, 14 Nov 2026); the only later edits were part parameters, net colours and silkscreen. Manufacturing files exported 15 Nov 2026. Not yet fabricated or tested.
+Rev A. Design complete. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026, after the magnetometer moved from I2C4 to SPI1. Not yet fabricated or tested. The renders predate that change and do not show R30.
 
 ## Authors
 
