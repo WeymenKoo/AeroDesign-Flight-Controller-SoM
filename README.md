@@ -146,12 +146,12 @@ FC_SoM_RevA_Schematic.pdf   Schematic (18 sheets) and PCB layer prints, 23 pages
 jlcpcb/                     Gerber and drill zip, BOM, CPL: the JLCPCB upload set
 mechanical/                 STEP model of the assembled board
 altium/                     Altium Designer project: schematic sheets, PCB, ActiveBOM, OutJob
-renders/                    Product renders
+renders/                    Product renders (Blender, from the Altium STEP and Gerbers)
 ```
 
 ## Status
 
-Rev A. Design complete. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026, after the magnetometer moved from I2C4 to SPI1. Not yet fabricated or tested. The renders predate that change and do not show R30.
+Rev A. Design complete. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026, after the magnetometer moved from I2C4 to SPI1. Not yet fabricated or tested. Renders made on 30 Nov 2026 from the same export.
 
 ## Authors
 
