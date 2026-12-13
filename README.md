@@ -1,6 +1,6 @@
 # UBC AeroDesign Flight Controller SoM
 
-A flight-controller system-on-module for UBC AeroDesign, built around the STM32H757 and running ArduPilot. The 55 × 40 mm, 8-layer module carries the MCU, two IMUs, two barometers, a magnetometer, FRAM, microSD and the power path. It plugs into a carrier board and a payload board through two Hirose DF17 board-to-board connectors.
+Flight-controller SoM for UBC AeroDesign. STM32H757, ArduPilot, 55 × 40 mm, 8 layers, Altium. Plugs into a carrier and a payload board through two Hirose DF17 connectors.
 
 <p align="center">
   <img src="renders/fc_som_top_angle.jpg" alt="Flight Controller SoM, top side" width="100%">
@@ -30,22 +30,6 @@ A flight-controller system-on-module for UBC AeroDesign, built around the STM32H
 | Power | 5 V from the carrier or USB-C, eFuse with a 1.1 A limit |
 | I/O | 16 PWM, 8 UARTs + USB, 4 I2C, 2 CAN, 5 ADC |
 | Assembly | 151 parts (60 top, 91 bottom), 22 test pads |
-
-## Board views
-
-<p align="center">
-  <img src="renders/fc_som_top_white.jpg" alt="Top view" width="100%">
-</p>
-
-<p align="center">
-  <img src="renders/fc_som_bottom_white.jpg" alt="Bottom view" width="100%">
-</p>
-
-<p align="center">
-  <img src="renders/fc_som_duo.jpg" alt="Two boards on a table, one top side up and one bottom side up" width="100%">
-</p>
-
-More renders are in [`renders/`](renders/).
 
 ## Hardware
 
@@ -96,9 +80,6 @@ I/O available through J4 and J5:
 - 5 ADC inputs with RC filters on the module. Voltage dividers are on the carrier.
 - SBUS input, safety switch and LED, buzzer, arming output, 6 GPIO.
 
-### Test points
-22 pads (0.8 mm, top side): VBUS, +VCARRIER, +5V_EFUSE, +VMUX, +3V3LDO, +A3V3, 6 × GND, debug UART, SPI1, internal I2C, both IMU interrupts, DBG2 and PAY_IO17.
-
 ## Firmware
 
 ArduPilot board definition files (`hwdef.dat`, `hwdef-bl.dat`) are drafted and pass `chibios_hwdef.py`. They are not in this repo yet and have not been compiled or run on hardware.
@@ -133,12 +114,6 @@ These files were exported on 30 Nov 2026 from the final board and checked agains
 
 After uploading the BOM, 22 lines have no LCSC number: ICs, connectors, inductors, switches, R18 and R27. Their Comment column holds the exact manufacturer part number, so match them in JLCPCB's BOM tool. Then check every rotation in the placement preview, particularly U1, J1, J2, J4 and J5.
 
-### Re-exporting from Altium
-1. Open `altium/Flight Controller SoM.PrjPcb` and run `FC_SoM_Release.OutJob`. Altium writes into a `Project Outputs for Flight Controller SoM/` folder, which git ignores.
-2. Zip the 15 Gerber files and the 3 drill `.TXT` files into `jlcpcb/FC_SoM_RevA_Gerbers.zip`. Copy the schematic PDF to the repo root and the STEP model to `mechanical/FC_SoM_RevA.step`.
-3. If a part moved, rebuild the CPL from Altium's pick-and-place with the columns Designator, Mid X, Mid Y, Layer (Top/Bottom) and Rotation. Leave the test pads (TP1–TP22) out; they are not assembled.
-4. Altium's own BOM export merges different values into one line per footprint, so it can't be uploaded. Keep `jlcpcb/FC_SoM_RevA_BOM_JLCPCB.csv` in sync by hand.
-
 ## Repository layout
 
 ```
@@ -152,11 +127,3 @@ renders/                    Product renders (Blender, from the Altium STEP and G
 ## Status
 
 Rev A. Design complete. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026, after the magnetometer moved from I2C4 to SPI1. Not yet fabricated or tested. Renders made on 30 Nov 2026 from the same export.
-
-## Authors
-
-Weymen Koo — UBC AeroDesign, Vancouver, 2026.
-
-## License
-
-TBD.
