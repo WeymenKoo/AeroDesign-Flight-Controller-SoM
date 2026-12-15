@@ -1,6 +1,10 @@
 # UBC AeroDesign Flight Controller SoM
 
-Flight-controller SoM for UBC AeroDesign. STM32H757, ArduPilot, 55 × 40 mm, 8 layers, Altium. Plugs into a carrier and a payload board through two Hirose DF17 connectors.
+Flight-controller SoM for UBC AeroDesign. STM32H757, for ArduPilot, 55 × 40 mm, 8 layers, Altium. Plugs into a carrier and a payload board through two Hirose DF17 connectors.
+
+**Measured / not tested:** Rev A ordered Dec 2026; nothing measured yet. Not tested: the whole board, including power-up, sensors and ArduPilot.
+
+**Code:** none in this repo yet. The ArduPilot board files are drafted (see Firmware) and not yet compiled.
 
 <p align="center">
   <img src="renders/fc_som_top_angle.jpg" alt="Flight Controller SoM, top side" width="100%">
@@ -26,7 +30,7 @@ Flight-controller SoM for UBC AeroDesign. STM32H757, ArduPilot, 55 × 40 mm, 8 l
 | Revision | Rev A |
 | Board | 55 × 40 mm, 8 layers, ENIG, black mask, white silkscreen |
 | Processor | STM32H757XIH6, Cortex-M7 at 400 MHz, 2 MB flash |
-| Firmware | ArduPilot (ChibiOS) |
+| Firmware | ArduPilot (ChibiOS), board files drafted, not compiled |
 | Sensors | 2 IMUs, 2 barometers, magnetometer |
 | Storage | 32 KB FRAM (parameters), microSD (logs), 8 KB EEPROM (board ID) |
 | Power | 5 V from the carrier or USB-C, eFuse with a 1.1 A limit |
