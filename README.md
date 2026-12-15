@@ -17,6 +17,8 @@ Flight-controller SoM for UBC AeroDesign. STM32H757, ArduPilot, 55 × 40 mm, 8 l
   <img src="renders/fc_som_bottom_angle.jpg" alt="Flight Controller SoM, bottom side with the two DF17 connectors and the microSD socket" width="100%">
 </p>
 
+<p align="center"><sub>Rendered in Blender from this repo's STEP model and fabrication Gerbers. Not AI-generated.</sub></p>
+
 ## At a glance
 
 | | |
@@ -126,4 +128,4 @@ renders/                    Product renders (Blender, from the Altium STEP and G
 
 ## Status
 
-Rev A. Design complete. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026, after the magnetometer moved from I2C4 to SPI1. Not yet fabricated or tested. Renders made on 30 Nov 2026 from the same export.
+Rev A ordered, December 2026, together with the carrier board. Not tested yet: bring-up starts when the boards arrive. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026, after the magnetometer moved from I2C4 to SPI1. Renders made on 30 Nov 2026 from the same export.
