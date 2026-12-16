@@ -1,6 +1,10 @@
 # UBC AeroDesign Flight Controller SoM
 
-Flight-controller SoM for UBC AeroDesign. STM32H757, ArduPilot, 55 × 40 mm, 8 layers, Altium. Plugs into a carrier and a payload board through two Hirose DF17 connectors.
+Flight-controller SoM for UBC AeroDesign. STM32H757, for ArduPilot, 55 × 40 mm, 8 layers, Altium. Plugs into a carrier and a payload board through two Hirose DF17 connectors.
+
+**Measured / not tested:** Rev A ordered Dec 2026; nothing measured yet. Not tested: the whole board, including power-up, sensors and ArduPilot.
+
+**Code:** none. Firmware will be written by the UBC AeroDesign firmware team; my part is the hardware and bring-up support.
 
 <p align="center">
   <img src="renders/fc_som_top_angle.jpg" alt="Flight Controller SoM, top side" width="100%">
@@ -26,7 +30,7 @@ Flight-controller SoM for UBC AeroDesign. STM32H757, ArduPilot, 55 × 40 mm, 8 l
 | Revision | Rev A |
 | Board | 55 × 40 mm, 8 layers, ENIG, black mask, white silkscreen |
 | Processor | STM32H757XIH6, Cortex-M7 at 400 MHz, 2 MB flash |
-| Firmware | ArduPilot (ChibiOS) |
+| Firmware | ArduPilot (ChibiOS), by the team's firmware developers; not started |
 | Sensors | 2 IMUs, 2 barometers, magnetometer |
 | Storage | 32 KB FRAM (parameters), microSD (logs), 8 KB EEPROM (board ID) |
 | Power | 5 V from the carrier or USB-C, eFuse with a 1.1 A limit |
@@ -84,7 +88,7 @@ I/O available through J4 and J5:
 
 ## Firmware
 
-ArduPilot board definition files (`hwdef.dat`, `hwdef-bl.dat`) are drafted and pass `chibios_hwdef.py`. They are not in this repo yet and have not been compiled or run on hardware.
+No firmware is written yet. Hardware notes for the ArduPilot port:
 
 - `define SMPS_PWR` is required. A build without it misconfigures the core supply.
 - Board ID `AP_HW_UBC_FCSOM` is a placeholder until allocated in `Tools/AP_Bootloader/board_types.txt`.
