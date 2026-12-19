@@ -8,7 +8,7 @@ This page records how I used Claude (Anthropic's AI assistant) while designing t
 
 | | |
 |---|---|
-| What I did | Requirements, part choices, schematic capture, placement, every decision on what to build and every sign-off, most of the hand routing, every run of Altium and its DRC |
+| What I did | Requirements, architecture, part choices and limits, schematic capture, placement, most of the hand routing, every run of Altium and its DRC, and sign-off of every result |
 | What Claude did | The pin assignment (MCU ball to peripheral to connector pin), reviews against datasheets, netlist cross-checks, a per-ball fanout plan, trial routes drawn as maps, generated Altium scripts that place tracks and vias, DRC triage, schematic re-layout, release-file checks |
 | What the team did | Agreed the buses and interfaces (firmware and hardware together). A teammate checked the pinout by hand, pin by pin, before the order and found no errors. |
 | How it saw the design | Only through files I exported: netlists, pick-and-place, the board saved as PCB ASCII or PcbDoc, DRC reports, PDFs. It parsed them with its own Python scripts. |
@@ -16,7 +16,7 @@ This page records how I used Claude (Anthropic's AI assistant) while designing t
 | Routing progress | 20 signal nets complete on 12 Nov, 146 of 206 on 13 Nov (morning), all nets except deliberate test points by 14 Nov |
 | DRC count during cleanup | 1,710 → 1,150 → 112 → 78 → 0 |
 
-The layout phase was planned for three weeks and took four days. I would not credit that to "AI routing". The speed came from planning every via and every lane before routing, and from getting a second read of the board file after each chunk.
+The layout phase was planned for three weeks and took about four days (my estimate, not logged; there were pauses between design days). I would not credit that to "AI routing". The speed came from planning every via and every lane before routing, and from getting a second read of the board file after each chunk.
 
 ## The workflow at a glance
 
