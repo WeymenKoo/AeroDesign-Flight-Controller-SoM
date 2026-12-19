@@ -2,18 +2,18 @@
 
 This page records how I used Claude (Anthropic's AI assistant) while designing the Flight Controller SoM Rev A in Altium Designer, what it actually did, where it was wrong, and how each of its outputs was checked. Every "plan" picture below is the original file Claude produced during the design in November 2026. Every "built" picture is rendered from the released files in this repo ([`jlcpcb/FC_SoM_RevA_Gerbers.zip`](../../jlcpcb/FC_SoM_RevA_Gerbers.zip) and [`FC_SoM_RevA_Schematic.pdf`](../../FC_SoM_RevA_Schematic.pdf)), so you can compare the two yourself.
 
-**Status of the board:** Rev A is ordered and not yet powered. Nothing on this page is a measured result. It describes a design process, not a validated product.
+**Status of the board:** Rev A is built and shipping, and not yet powered. Nothing on this page is a measured result. It describes a design process, not a validated product.
 
 ## Summary
 
 | | |
 |---|---|
-| What I did | Requirements, part choices, schematic capture, placement, all decisions, most of the hand routing, every run of Altium and its DRC |
+| What I did | Requirements, part choices, schematic capture, placement, every decision on what to build and every sign-off, most of the hand routing, every run of Altium and its DRC |
 | What Claude did | The pin assignment (MCU ball to peripheral to connector pin), reviews against datasheets, netlist cross-checks, a per-ball fanout plan, trial routes drawn as maps, generated Altium scripts that place tracks and vias, DRC triage, schematic re-layout, release-file checks |
 | What the team did | Agreed the buses and interfaces (firmware and hardware together). A teammate checked the pinout by hand, pin by pin, before the order and found no errors. |
 | How it saw the design | Only through files I exported: netlists, pick-and-place, the board saved as PCB ASCII or PcbDoc, DRC reports, PDFs. It parsed them with its own Python scripts. |
 | What it could not do | Run Altium, run DRC, or test any script it wrote. Every script was first run by me on a copy of the board. |
-| Routing progress | 20 of 137 signal nets on 12 Nov, 146 of 206 on 13 Nov (morning), all nets except deliberate test points by 14 Nov |
+| Routing progress | 20 signal nets complete on 12 Nov, 146 of 206 on 13 Nov (morning), all nets except deliberate test points by 14 Nov |
 | DRC count during cleanup | 1,710 → 1,150 → 112 → 78 → 0 |
 
 The layout phase was planned for three weeks and took four days. I would not credit that to "AI routing". The speed came from planning every via and every lane before routing, and from getting a second read of the board file after each chunk.
@@ -172,6 +172,8 @@ The decisions behind it:
 - **Hybrid via pattern.** Via-in-pad on the 48 balls that have a same-net pad directly underneath (mostly decoupling capacitors), dogbones on the other 116. With dogbones only, 36 balls had all four dogbone sites covered by bottom-side capacitor pads.
 - **Stay at 8 layers.** Based on a channel count per BGA edge against about 32 available. This estimate turned out to be optimistic (section 3).
 - **Check against the release:** 161 of the 164 planned BGA vias are in the released drill file at the planned coordinates.
+
+Parts of this plan were wrong and were revised during routing; see [section 3](#3-the-first-plan-was-wrong-and-how-that-was-caught).
 
 ### Connector via plan (Connector vias sheet)
 

@@ -2,7 +2,7 @@
 
 Flight-controller SoM for UBC AeroDesign. STM32H757, for ArduPilot, 55 × 40 mm, 8 layers, Altium. Plugs into a carrier and a payload board through two Hirose DF17 connectors.
 
-**Measured / not tested:** Rev A ordered Dec 2026; nothing measured yet. Not tested: the whole board, including power-up, sensors and ArduPilot.
+**Measured / not tested:** Rev A built by JLCPCB, Dec 2026, and on its way; nothing measured yet. Not tested: the whole board, including power-up, sensors and ArduPilot.
 
 **Code:** none. Firmware will be written by the UBC AeroDesign firmware team; my part is the hardware and bring-up support.
 
@@ -23,6 +23,12 @@ Flight-controller SoM for UBC AeroDesign. STM32H757, for ArduPilot, 55 × 40 mm,
 </p>
 
 <p align="center"><sub>Rendered in Blender from this repo's STEP model and fabrication Gerbers. Not AI-generated.</sub></p>
+
+## How AI was used
+
+The layout was planned for three weeks and took four days. That came from planning every via and every lane before routing, with Claude (Anthropic) reading the board file after each chunk, and not from "AI routing". I made the decisions and ran Altium and its DRC. A teammate checked the AI-generated pin map by hand before the order. Plan-versus-built pictures and the AI's mistakes are on the **[AI-assisted design workflow page](docs/ai-workflow/)**.
+
+<p align="center"><img src="docs/ai-workflow/img/09-bga-fanout-plan.png" alt="BGA fanout plan for all 265 balls with the released drill hits overlaid" width="60%"></p>
 
 ## At a glance
 
@@ -134,4 +140,4 @@ docs/ai-workflow/           How Claude was used for reviews, fanout planning, ro
 
 ## Status
 
-Rev A ordered, December 2026, together with the carrier board. Not tested yet: bring-up starts when the boards arrive. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026, after the magnetometer moved from I2C4 to SPI1. Renders made on 30 Nov 2026 from the same export.
+Rev A built by JLCPCB, December 2026, and shipping; ordered together with the carrier board. Not tested yet: bring-up starts when the boards arrive. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026, after the magnetometer moved from I2C4 to SPI1. Renders made on 30 Nov 2026 from the same export.
