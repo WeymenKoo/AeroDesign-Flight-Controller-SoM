@@ -9,7 +9,7 @@ OpenOutputs=1
 ArchiveProject=0
 TimestampOutput=0
 SeparateFolders=0
-TemplateLocationPath=G:\Other computers\MBA 1\Documents\Project\01 Hardware\Flight Controller SoM Lib\Tools\Schematic Style\
+TemplateLocationPath=Flight Controller SoM Lib\Tools\Schematic Style\
 PinSwapBy_Netlabel=1
 PinSwapBy_Pin=1
 AllowPortNetNames=1
@@ -664,7 +664,7 @@ GenerateClassCluster=0
 DocumentUniqueId=
 
 [Document37]
-DocumentPath=G:\Other computers\MBA 1\Documents\Project\01 Hardware\Flight Controller SoM Lib\Tools\Schematic Style\FC_Sch_Style.pas
+DocumentPath=Flight Controller SoM Lib\Tools\Schematic Style\FC_Sch_Style.pas
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
