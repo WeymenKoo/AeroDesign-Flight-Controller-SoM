@@ -9,7 +9,8 @@ This page records how I used Claude (Anthropic's AI assistant) while designing t
 | | |
 |---|---|
 | What I did | Requirements, part choices, schematic capture, placement, all decisions, most of the hand routing, every run of Altium and its DRC |
-| What Claude did | Reviews against datasheets, pin and netlist cross-checks, a per-ball fanout plan, trial routes drawn as maps, generated Altium scripts that place tracks and vias, DRC triage, schematic re-layout, release-file checks |
+| What Claude did | The pin assignment (MCU ball to peripheral to connector pin), reviews against datasheets, netlist cross-checks, a per-ball fanout plan, trial routes drawn as maps, generated Altium scripts that place tracks and vias, DRC triage, schematic re-layout, release-file checks |
+| What the team did | Agreed the buses and interfaces (firmware and hardware together). A teammate checked the pinout by hand, pin by pin, before the order and found no errors. |
 | How it saw the design | Only through files I exported: netlists, pick-and-place, the board saved as PCB ASCII or PcbDoc, DRC reports, PDFs. It parsed them with its own Python scripts. |
 | What it could not do | Run Altium, run DRC, or test any script it wrote. Every script was first run by me on a copy of the board. |
 | Routing progress | 20 of 137 signal nets on 12 Nov, 146 of 206 on 13 Nov (morning), all nets except deliberate test points by 14 Nov |
@@ -17,19 +18,51 @@ This page records how I used Claude (Anthropic's AI assistant) while designing t
 
 The layout phase was planned for three weeks and took four days. I would not credit that to "AI routing". The speed came from planning every via and every lane before routing, and from getting a second read of the board file after each chunk.
 
+## The workflow at a glance
+
+Who did what, from requirements to the fab order. Blue is AI-generated, green is people, grey is a tool.
+
+```mermaid
+flowchart TD
+    classDef ai fill:#DCEBFA,stroke:#1F77B4,color:#0B2545
+    classDef human fill:#DFF3E1,stroke:#2CA02C,color:#12351A
+    classDef tool fill:#EEEEEE,stroke:#888888,color:#222222
+
+    R["Requirements and bus choices<br/>me + firmware team"]:::human
+    P["Pin assignment<br/>ball / peripheral / connector pin<br/>Claude, from datasheet AF tables"]:::ai
+    X["STM32CubeMX and<br/>ArduPilot hwdef generator"]:::tool
+    A["Team agrees the interface<br/>pin tracker passed around"]:::human
+    S["Schematic capture in Altium<br/>me"]:::human
+    SR["Schematic and pin-function reviews<br/>Claude, against 14 datasheets"]:::ai
+    F["Fanout and routing plan<br/>Claude, from the board file"]:::ai
+    L["Placement and routing in Altium<br/>me, by hand and with generated scripts"]:::human
+    D["Altium DRC"]:::tool
+    M["Manual pin-by-pin check<br/>a teammate, no errors found"]:::human
+    O["Release-file check, then order"]:::human
+
+    R --> P --> X --> A --> S --> SR --> F --> L --> D --> M --> O
+    SR -. fixes .-> S
+    D -. violations .-> L
+    X -. conflicts .-> P
+```
+
 ## The loop
 
-There is no Altium plug-in involved. The whole workflow is a file loop that repeated for each chunk of work:
+There is no Altium plug-in involved. Claude only ever saw files I exported, and I ran everything it produced. This loop repeated for each chunk of layout work:
 
-```
- Altium (me)                         Claude
- ───────────                         ──────
- export netlist / PCB ASCII   ──►    parse the file with Python
- export DRC report                   check it against the plan and datasheets
-                                     produce: a table, a map, or a script
- read the map, route by hand  ◄──    
- or run the script on a COPY
- repour, run DRC, export      ──►    read the new file, compare with what it proposed
+```mermaid
+flowchart LR
+    classDef ai fill:#DCEBFA,stroke:#1F77B4,color:#0B2545
+    classDef human fill:#DFF3E1,stroke:#2CA02C,color:#12351A
+    classDef tool fill:#EEEEEE,stroke:#888888,color:#222222
+
+    E["Export from Altium<br/>PCB ASCII, netlist, DRC report"]:::human
+    C["Claude parses the files<br/>checks against plan and datasheets"]:::ai
+    G["Output: a table, a map,<br/>or a script with a preview"]:::ai
+    H["I route from the map, or run<br/>the script on a COPY"]:::human
+    V["Repour and run Altium DRC"]:::tool
+
+    E --> C --> G --> H --> V --> E
 ```
 
 Rules I kept through the project:
@@ -47,6 +80,43 @@ Rules I kept through the project:
 | 6 Nov | Schematic review | Schematic PDF, MCU netlist, pin tracker | Six blockers, including VDDLDO tied to the core rail instead of 3V3, raw carrier voltage bypassing the eFuse on the payload connector, and an EEPROM write-control pin with no MCU connection |
 | 11 Nov | SoM against carrier, pin by pin | Both netlists | I2C SCL/SDA swapped on two buses, USB D+ and D− labelled as the same net, payload connector with no grounds wired |
 | 14 Nov | Pin-function review, every IC pin against its datasheet | Netlist from the saved board, 14 datasheets | No wiring errors. Two resistor-divider errors on the power path: eFuse over-voltage cut-off was 5.72 V while the parts behind it are rated 5.5 V, and the mux threshold could brown the board out above the eFuse under-voltage point. Both fixed with resistor values only. |
+
+### Pin assignment
+
+I did not assign the pins one by one, and I want that to be clear. The mapping from the 265 MCU balls to peripherals and to the 140 connector pins was generated by Claude from the STM32H757 datasheet alternate-function and ADC tables, then checked in STM32CubeMX and by running a draft through ArduPilot's hwdef generator, which is the only real DMA-conflict check before hardware.
+
+```mermaid
+flowchart LR
+    classDef ai fill:#DCEBFA,stroke:#1F77B4,color:#0B2545
+    classDef human fill:#DFF3E1,stroke:#2CA02C,color:#12351A
+    classDef tool fill:#EEEEEE,stroke:#888888,color:#222222
+
+    B["Bus list<br/>which UARTs, SPIs, I2Cs,<br/>CAN, PWM, ADC<br/>agreed with firmware"]:::human
+    P["Pin map v1 to v3<br/>Claude"]:::ai
+    C["CubeMX<br/>valid alternate functions"]:::tool
+    W["hwdef generator<br/>DMA and timer conflicts"]:::tool
+    T["Pin tracker<br/>one spreadsheet of record"]:::ai
+    K["Team review<br/>firmware and carrier"]:::human
+    M["Manual pin-by-pin check<br/>before the fab order"]:::human
+
+    B --> P --> C --> W --> T --> K --> M
+    W -. conflict .-> P
+    K -. change request .-> P
+```
+
+| Step | Who |
+|---|---|
+| Which buses and how many (the requirement) | The team: firmware and hardware agreed this together |
+| Which ball carries which signal, and which connector pin it lands on | Claude, in three iterations alongside the floorplan |
+| Tool checks (CubeMX, hwdef generator) | Run on Claude's output |
+| Circulating the tracker to agree the interface | The team |
+| Final manual check of every pin, before the order | A teammate, independently of me and of Claude. No errors found. |
+
+That last row is the one I would not skip. An AI-generated pin map checked by AI-written reviews is one source of truth checking itself. The independent human pass is what made me comfortable ordering.
+
+Rules the pin map had to respect, which came out of those iterations: the first four PWM channels on non-complementary timer channels and grouped by timer, backup-domain pins only for slow signals, the `_C` analog pads treated as separate balls, and no debug-pin overlap.
+
+### Netlist-against-tracker diff
 
 A small tool came out of this stage that I would reuse on any board: a script that diffs the exported netlist against the pin-tracker spreadsheet. It caught pin drift, designator drift and net-name drift after each schematic change.
 
