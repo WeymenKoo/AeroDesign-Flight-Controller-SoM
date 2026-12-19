@@ -14,7 +14,8 @@ Flight-controller SoM for UBC AeroDesign. STM32H757, for ArduPilot, 55 × 40 mm,
   <b><a href="FC_SoM_RevA_Schematic.pdf">Schematic (PDF)</a></b> &nbsp;·&nbsp;
   <b><a href="jlcpcb/">JLCPCB files</a></b> &nbsp;·&nbsp;
   <b><a href="mechanical/FC_SoM_RevA.step">STEP model</a></b> &nbsp;·&nbsp;
-  <b><a href="altium/">Altium project</a></b>
+  <b><a href="altium/">Altium project</a></b> &nbsp;·&nbsp;
+  <b><a href="docs/ai-workflow/">AI-assisted design workflow</a></b>
 </p>
 
 <p align="center">
@@ -128,6 +129,7 @@ jlcpcb/                     Gerber and drill zip, BOM, CPL: the JLCPCB upload se
 mechanical/                 STEP model of the assembled board
 altium/                     Altium Designer project: schematic sheets, PCB, ActiveBOM, OutJob
 renders/                    Product renders (Blender, from the Altium STEP and Gerbers)
+docs/ai-workflow/           How Claude was used for reviews, fanout planning, routing and schematic re-layout, with plan-versus-built pictures
 ```
 
 ## Status
