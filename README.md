@@ -2,21 +2,26 @@
 
 Flight-controller SoM for UBC AeroDesign. STM32H757, for ArduPilot, 55 × 40 mm, 8 layers, Altium. Plugs into a carrier and a payload board through two Hirose DF17 connectors.
 
-**Status:** Rev A built by JLCPCB, bring-up planned Jan 2027 (capstone term).
+**Status:** Rev A arrived Dec 2026, in bring-up.
 
-**Measured / not tested:** Rev A built by JLCPCB, Dec 2026, and on its way; nothing measured yet. Not tested: the whole board, including power-up, sensors and ArduPilot.
+**Measured / not tested:** powers up from USB with the 3V3 LED on (photo below); no measurements published yet for the rails, sensors or ArduPilot.
 
 **Code:** none. Firmware will be written by the UBC AeroDesign firmware team; my part is the hardware and bring-up support.
 
 <table>
   <tr>
-    <td width="33%" align="center"><img src="renders/gallery/top-angle.jpg" alt="Top side at an angle: STM32H757, USB-C, SWD header"><br><sub>Top side</sub></td>
-    <td width="33%" align="center"><img src="renders/gallery/bottom-angle.jpg" alt="Bottom side at an angle"><br><sub>Bottom: DF17 connectors, microSD</sub></td>
+    <td width="33%" align="center"><img src="photos/front.jpg" alt="Photo of an assembled Rev A module standing on a bench, a second one behind it"><br><sub>Rev A, top side</sub></td>
+    <td width="33%" align="center"><img src="photos/powered.jpg" alt="Photo of a Rev A module on a USB-C cable with the 3V3 and PK2 LEDs lit"><br><sub>On USB power, 3V3 LED on</sub></td>
+    <td width="33%" align="center"><img src="photos/back.jpg" alt="Photo of the bottom side: two DF17 connectors, microSD socket and contour-line silkscreen"><br><sub>Rev A, bottom side</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img src="renders/gallery/top-angle.jpg" alt="Top side at an angle: STM32H757, USB-C, SWD header"><br><sub>Top side (render)</sub></td>
+    <td width="33%" align="center"><img src="renders/gallery/bottom-angle.jpg" alt="Bottom side at an angle"><br><sub>Bottom: DF17 connectors, microSD (render)</sub></td>
     <td width="33%" align="center"><img src="renders/gallery/layers.jpg" alt="Exploded view of the copper layers"><br><sub>Copper layers, exploded</sub></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><img src="renders/gallery/top.jpg" alt="Top side, straight on"><br><sub>Top, straight on</sub></td>
-    <td width="33%" align="center"><img src="renders/gallery/bottom.jpg" alt="Bottom side, straight on"><br><sub>Bottom, straight on</sub></td>
+    <td width="33%" align="center"><img src="renders/gallery/top.jpg" alt="Top side, straight on"><br><sub>Top, straight on (render)</sub></td>
+    <td width="33%" align="center"><img src="renders/gallery/bottom.jpg" alt="Bottom side, straight on"><br><sub>Bottom, straight on (render)</sub></td>
     <td width="33%" align="center"><img src="renders/gallery/signal-layers.jpg" alt="The four signal layers overlaid"><br><sub>Signal layers overlaid</sub></td>
   </tr>
 </table>
@@ -29,7 +34,7 @@ Flight-controller SoM for UBC AeroDesign. STM32H757, for ArduPilot, 55 × 40 mm,
   <b><a href="docs/ai-workflow/">AI-assisted design workflow</a></b>
 </p>
 
-<p align="center"><sub>Rendered in Blender from this repo's STEP model and fabrication Gerbers. Not AI-generated.</sub></p>
+<p align="center"><sub>Top row: photos, December 2026. The rest: rendered in Blender from this repo's STEP model and fabrication Gerbers. Not AI-generated.</sub></p>
 
 ## How AI was used
 
@@ -141,10 +146,11 @@ FC_SoM_RevA_Schematic.pdf   Schematic (18 sheets) and PCB layer prints, 23 pages
 jlcpcb/                     Gerber and drill zip, BOM, CPL: the JLCPCB upload set
 mechanical/                 STEP model of the assembled board
 altium/                     Altium Designer project: schematic sheets, PCB, ActiveBOM, OutJob
+photos/                     Photos of the assembled Rev A boards
 renders/                    Product renders (Blender, from the Altium STEP and Gerbers)
 docs/ai-workflow/           How Claude was used for reviews, fanout planning, routing and schematic re-layout, with plan-versus-built pictures
 ```
 
 ## Status
 
-Rev A built by JLCPCB, December 2026, and shipping; ordered together with the carrier board. Not tested yet: bring-up starts when the boards arrive. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026, after the magnetometer moved from I2C4 to SPI1. Renders made on 30 Nov 2026 from the same export.
+Rev A, built by JLCPCB, arrived in December 2026 and is in bring-up. No measurements published yet. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026, after the magnetometer moved from I2C4 to SPI1. Renders made on 30 Nov 2026 from the same export.
