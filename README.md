@@ -8,9 +8,18 @@ Flight-controller SoM for UBC AeroDesign. STM32H757, for ArduPilot, 55 × 40 mm,
 
 **Code:** none. Firmware will be written by the UBC AeroDesign firmware team; my part is the hardware and bring-up support.
 
-<p align="center">
-  <img src="renders/fc_som_top_angle.jpg" alt="Flight Controller SoM, top side" width="100%">
-</p>
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="renders/gallery/top-angle.jpg" alt="Top side at an angle: STM32H757, USB-C, SWD header"><br><sub>Top side</sub></td>
+    <td width="33%" align="center"><img src="renders/gallery/bottom-angle.jpg" alt="Bottom side at an angle"><br><sub>Bottom: DF17 connectors, microSD</sub></td>
+    <td width="33%" align="center"><img src="renders/gallery/layers.jpg" alt="Exploded view of the copper layers"><br><sub>Copper layers, exploded</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img src="renders/gallery/top.jpg" alt="Top side, straight on"><br><sub>Top, straight on</sub></td>
+    <td width="33%" align="center"><img src="renders/gallery/bottom.jpg" alt="Bottom side, straight on"><br><sub>Bottom, straight on</sub></td>
+    <td width="33%" align="center"><img src="renders/gallery/signal-layers.jpg" alt="The four signal layers overlaid"><br><sub>Signal layers overlaid</sub></td>
+  </tr>
+</table>
 
 <p align="center">
   <b><a href="FC_SoM_RevA_Schematic.pdf">Schematic (PDF)</a></b> &nbsp;·&nbsp;
@@ -18,10 +27,6 @@ Flight-controller SoM for UBC AeroDesign. STM32H757, for ArduPilot, 55 × 40 mm,
   <b><a href="mechanical/FC_SoM_RevA.step">STEP model</a></b> &nbsp;·&nbsp;
   <b><a href="altium/">Altium project</a></b> &nbsp;·&nbsp;
   <b><a href="docs/ai-workflow/">AI-assisted design workflow</a></b>
-</p>
-
-<p align="center">
-  <img src="renders/fc_som_bottom_angle.jpg" alt="Flight Controller SoM, bottom side with the two DF17 connectors and the microSD socket" width="100%">
 </p>
 
 <p align="center"><sub>Rendered in Blender from this repo's STEP model and fabrication Gerbers. Not AI-generated.</sub></p>
